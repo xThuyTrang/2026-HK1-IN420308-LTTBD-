@@ -28,7 +28,9 @@ const icon = (emoji: string) => () => <Text style={{ fontSize: 20 }}>{emoji}</Te
 
 export default function AppNavigator() {
   return (
-    <Tab.Navigator>
+    // Mount all tabs upfront. On Android, react-native-screens switches the native tab
+    // before a lazy-mounted screen has rendered, which shows a blank screen on first visit.
+    <Tab.Navigator screenOptions={{ lazy: false }}>
       <Tab.Screen
         name="Explore"
         component={ExploreStack}
